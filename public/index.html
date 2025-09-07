@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Jovem Aprendiz - Obras Sociais Jerônimo Candinho</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Conectamos sua empresa ao futuro. Contrate um Jovem Aprendiz em todo o Brasil com a Jerônimo Candinho e transforme vidas com responsabilidade social.">
+    <meta name="keywords" content="jovem aprendiz brasil, contratar aprendiz, vagas jovem aprendiz, programa de aprendizagem, responsabilidade social, obras sociais jerônimo candinho">
+    <meta name="author" content="Obras Sociais Jerônimo Candinho">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Swiper.js for Carousel -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+    <style>
+        /* Custom styles to integrate brand colors and fonts */
+        html, body {
+            /* FIX: Prevents horizontal scrolling on mobile devices */
+            overflow-x: hidden;
+            width: 100%;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333333;
+        }
+        :root {
+            --brand-green: #4A5C28;
+            --brand-purple: #5D1D3D;
+            --brand-light-bg: #F9F9F9;
+            --brand-dark-text: #333333;
+        }
+        .bg-brand-green { background-color: var(--brand-green); }
+        .text-brand-green { color: var(--brand-green); }
+        .border-brand-green { border-color: var(--brand-green); }
+        .bg-brand-purple { background-color: var(--brand-purple); }
+        .text-brand-purple { color: var(--brand-purple); }
+        .border-brand-purple { border-color: var(--brand-purple); }
+        .hover\:bg-brand-green-dark:hover { background-color: #3b4a20; }
+        .hover\:bg-brand-purple-dark:hover { background-color: #4a1730; }
+        
+        /* Elegant Nav Hover */
+        .nav-link-hover {
+            position: relative;
+            text-decoration: none;
+        }
+        .nav-link-hover::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--brand-purple);
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link-hover:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        #mobile-menu.open {
+            max-height: 500px; /* Adjust as needed */
+        }
+
+        /* Carousel styling */
+        .swiper-slide img, .logo-destaque {
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            max-height: 80px;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .swiper-slide:hover img, .logo-destaque:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        /* List styling for "Para Jovens" page */
+        .jovem-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            padding-bottom: 0.5rem;
+        }
+        .jovem-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--brand-green);
+            font-size: 1.5rem;
+            line-height: 1.1;
+        }
+        /* Progress Bar */
+        .progress-bar-bg {
+            width: 100%;
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            height: 0.625rem;
+        }
+        .progress-bar-fill {
+            background-color: var(--brand-purple);
+            height: 0.625rem;
+            border-radius: 9999px;
+            transition: width 500ms ease-in-out;
+        }
+        .input-error {
+            border-color: #ef4444 !important; /* Red-500 from Tailwind */
+            ring-color: #ef4444 !important;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <div>
+                    <a href="#" id="nav-home" class="cursor-pointer">
+                        <img src="img/logo-osjc.png" alt="Logo Obras Sociais Jerônimo Candinho" class="h-20 w-auto">
+                    </a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8 text-lg">
+                    <a href="#para-empresas" class="nav-link nav-link-hover text-gray-600 hover:text-brand-purple transition">Para Empresas</a>
+                    <a href="#" id="nav-jovens" class="nav-link-hover text-gray-600 hover:text-brand-purple transition">Para Jovens</a>
+                    <a href="#" id="nav-sobre" class="nav-link-hover text-gray-600 hover:text-brand-purple transition">Sobre Nós</a>
+                    <a href="#" id="nav-compliance" class="nav-link-hover text-gray-600 hover:text-brand-purple transition">Compliance</a>
+                    <a href="#contato" class="nav-link nav-link-hover text-gray-600 hover:text-brand-purple transition">Contato</a>
+                </div>
+                <div class="hidden lg:block">
+                    <a href="#contato-empresa" class="nav-link bg-brand-green text-white font-semibold px-5 py-3 rounded-lg shadow-sm hover:bg-brand-green-dark transition-colors duration-300">
+                        Seja Parceiro
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-brand-purple focus:outline-none">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="lg:hidden">
+                <a href="#para-empresas" class="block py-2 px-4 text-lg text-gray-600 hover:bg-gray-100 rounded mobile-nav-link">Para Empresas</a>
+                <a href="#" id="nav-jovens-mobile" class="block py-2 px-4 text-lg text-gray-600 hover:bg-gray-100 rounded">Para Jovens</a>
+                <a href="#" id="nav-sobre-mobile" class="block py-2 px-4 text-lg text-gray-600 hover:bg-gray-100 rounded">Sobre Nós</a>
+                <a href="#" id="nav-compliance-mobile" class="block py-2 px-4 text-lg text-gray-600 hover:bg-gray-100 rounded">Compliance</a>
+                <a href="#contato" class="block py-2 px-4 text-lg text-gray-600 hover:bg-gray-100 rounded mobile-nav-link">Contato</a>
+                <a href="#contato-empresa" class="block mt-2 py-2 px-4 text-lg bg-brand-green text-white text-center rounded-lg mobile-nav-link">Seja Parceiro</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content for Homepage -->
+    <main id="home-content">
+        <!-- Hero Section -->
+        <section class="bg-brand-light-bg">
+            <div class="container mx-auto px-6 py-20 md:py-32 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-brand-green leading-tight">
+                    Conectamos sua empresa ao futuro.
+                </h1>
+                <h2 class="text-3xl md:text-5xl font-bold text-brand-purple mb-6">
+                    Contrate um Jovem Aprendiz e transforme vidas.
+                </h2>
+                <p class="max-w-3xl mx-auto text-lg text-brand-dark-text mb-10">
+                    Somos a ponte entre jovens talentos de todo o Brasil e empresas que buscam crescimento com responsabilidade social. Parceria completa com respaldo da legislação.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <a href="#contato-empresa" class="nav-link w-full sm:w-auto bg-brand-green text-white font-bold px-8 py-4 rounded-lg text-lg shadow-lg hover:bg-brand-green-dark transition-transform transform hover:scale-105">
+                        Quero Contratar Aprendizes
+                    </a>
+                    <a href="#" id="nav-jovens-cta" class="w-full sm:w-auto bg-transparent border-2 border-[#5D1D3D] text-[#5D1D3D] font-bold px-8 py-4 rounded-lg text-lg hover:bg-[#5D1D3D] hover:text-white transition-all transform hover:scale-105">
+                        Sou Jovem e busco uma vaga
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animated Stats Section -->
+        <section id="stats" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-center">
+                    <div class="border-r-0 md:border-r-2 border-gray-200 pr-0 md:pr-12">
+                        <h3 class="text-2xl font-semibold text-gray-600 mb-2">Jovens atendidos em 2025</h3>
+                        <p class="text-6xl font-bold text-brand-green" data-target="700">0</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-600 mb-2">Total de jovens contratados</h3>
+                        <p class="text-6xl font-bold text-brand-purple" data-target="11500">0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Para Empresas -->
+        <section id="para-empresas" class="bg-brand-light-bg py-20">
+             <div class="container mx-auto px-6 text-center">
+                <h2 class="text-sm font-bold uppercase text-brand-purple tracking-widest">DA CONTRATAÇÃO À GESTÃO DE JOVENS TALENTOS</h2>
+                <h3 class="mt-2 text-4xl font-extrabold text-brand-green">Tudo o que você precisa em um único lugar</h3>
+                <h2 class="mt-4 text-sm font-bold uppercase text-brand-purple tracking-widest">E O MELHOR: COM TAXA ADMINISTRATIVA ZERO</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+                    <!-- Feature Items -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="bg-brand-green text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.125-1.274-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.653.125-1.274.356-1.857m0 0a3.001 3.001 0 015.688 0M12 14a3 3 0 100-6 3 3 0 000 6z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-purple mb-3">Nossos Contratados</h4>
+                        <p class="text-gray-600">Mais de 11.500 jovens inseridos no mercado de trabalho em todo o Brasil.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="bg-brand-green text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-purple mb-3">Personalização</h4>
+                        <p class="text-gray-600">Atendimento especializado e centralizado, com foco em soluções customizadas para sua empresa.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="bg-brand-green text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 4v12l-4-2-4 2V4M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-purple mb-3">Assessoria</h4>
+                        <p class="text-gray-600">Orientação completa sobre legislação e documentação para casos de fiscalização.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="bg-brand-green text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-purple mb-3">Acompanhamento</h4>
+                        <p class="text-gray-600">Suporte psicossocial e educacional contínuo para os jovens, garantindo seu desenvolvimento.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="bg-brand-green text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-purple mb-3">Educacional</h4>
+                        <p class="text-gray-600">Conteúdos alinhados aos objetivos de desenvolvimento sustentável (ODS) e valores éticos.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="bg-brand-green text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-purple mb-3">Gestão Simplificada</h4>
+                        <p class="text-gray-600">Cuidamos de toda a burocracia do processo, da seleção ao desligamento do aprendiz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof Section with gray background and better logos -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="bg-gray-100 rounded-2xl p-12">
+                    <h3 class="text-center text-3xl font-bold text-gray-700 mb-10">Quem confia em nosso trabalho</h3>
+                    <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-8 mb-12">
+                        <!-- Logos de Destaque -->
+                        <img src="img/logo-fbb.png" alt="Logo Fundação Banco do Brasil" class="logo-destaque" title="Fundação Banco do Brasil">
+                        <img src="img/logo-gdf.png" alt="Logo GDF" class="logo-destaque" title="Governo do Distrito Federal">
+                        <img src="img/logo-selo-doar.png" alt="Selo Doar - Gestão e Transparência" class="logo-destaque" title="Selo Doar - Gestão e Transparência">
+                        <img src="img/logo-selo-parceira.png" alt="Selo Empresa Parceira da Juventude do DF" class="logo-destaque" title="Selo Empresa Parceira da Juventude do DF">
+                    </div>
+                    
+                    <div class="swiper mySwiper mt-12">
+                        <div class="swiper-wrapper items-center">
+                            <!-- Logos das empresas parceiras -->
+                            <div class="swiper-slide"><img src="img/logo-mcdonalds.png" alt="Logo McDonald's"></div>
+                            <div class="swiper-slide"><img src="img/logo-cartao-de-todos.png" alt="Logo Cartão de Todos"></div>
+                            <div class="swiper-slide"><img src="img/logo-sao-mateus.png" alt="Logo Hospital São Mateus"></div>
+                            <div class="swiper-slide"><img src="img/logo-brasilia-country-club.png" alt="Logo Brasília Country Club"></div>
+                            <div class="swiper-slide"><img src="img/logo-aabb.png" alt="Logo AABB"></div>
+                            <div class="swiper-slide"><img src="img/logo-pastelaria-vicosa.png" alt="Logo Pastelaria Viçosa"></div>
+                            <div class="swiper-slide"><img src="img/logo-clinica-ser.png" alt="Logo Clínica Ser"></div>
+                            <div class="swiper-slide"><img src="img/logo-suecia-veiculos.png" alt="Logo Suécia Veículos"></div>
+                            <div class="swiper-slide"><img src="img/logo-apcef.png" alt="Logo APCEF"></div>
+                            <div class="swiper-slide"><img src="img/logo-alto-boa-vista.png" alt="Logo Condomínio Alto da Boa Vista"></div>
+                            <div class="swiper-slide"><img src="img/logo-crianca-esperanca.png" alt="Logo Criança Esperança"></div>
+                            <div class="swiper-slide"><img src="img/logo-instituto-sabin.png" alt="Logo Instituto Sabin"></div>
+                            <div class="swiper-slide"><img src="img/logo-secretaria-esporte-lazer.png" alt="Logo Secretaria de Esporte e Lazer"></div>
+                            <div class="swiper-slide"><img src="img/logo-lamana.png" alt="Logo Lamana"></div>
+                            <div class="swiper-slide"><img src="img/logo-minas-brasilia.png" alt="Logo Minas Brasília"></div>
+                            <div class="swiper-slide"><img src="img/logo-apb.png" alt="Logo APB"></div>
+                            <div class="swiper-slide"><img src="img/logo-galeteria-beira-lago.png" alt="Logo Galeteria Beira Lago"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company Contact Form Section -->
+        <section id="contato-empresa" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="bg-brand-light-bg rounded-xl shadow-2xl overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <!-- Form Column -->
+                        <div class="p-8 md:p-12">
+                            <h2 class="text-3xl font-extrabold text-brand-green">Ainda não é nosso parceiro?</h2>
+                            <p class="mt-3 text-gray-600 text-lg">Contribua, conecte-se e cresça junto! Preencha o formulário e nossa equipe entrará em contato.</p>
+                            
+                            <form id="company-contact-form" action="https://formspree.io/f/mblkevla" method="POST" class="mt-8 space-y-6">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="first-name" class="block text-base font-medium text-gray-800 mb-2">Primeiro Nome</label>
+                                        <input type="text" name="Primeiro Nome" id="first-name" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-green transition-colors" required>
+                                    </div>
+                                    <div>
+                                        <label for="last-name" class="block text-base font-medium text-gray-800 mb-2">Sobrenome</label>
+                                        <input type="text" name="Sobrenome" id="last-name" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-green transition-colors" required>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="company-name-2" class="block text-base font-medium text-gray-800 mb-2">Empresa</label>
+                                    <input type="text" name="Empresa" id="company-name-2" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-green transition-colors" required>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="email-2" class="block text-base font-medium text-gray-800 mb-2">E-mail</label>
+                                        <input type="email" name="E-mail" id="email-2" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-green transition-colors" required>
+                                    </div>
+                                    <div>
+                                        <label for="phone-2" class="block text-base font-medium text-gray-800 mb-2">Telefone</label>
+                                        <input type="tel" name="Telefone" id="phone-2" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-green transition-colors" required>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="cnpj" class="block text-base font-medium text-gray-800 mb-2">CNPJ (apenas números sem ponto)</label>
+                                        <input type="text" name="CNPJ" id="cnpj" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-green transition-colors" pattern="\d{14}" title="Digite os 14 dígitos do CNPJ" required>
+                                    </div>
+                                    <div>
+                                        <label for="cep" class="block text-base font-medium text-gray-800 mb-2">CEP da Empresa</label>
+                                        <input type="text" name="CEP" id="cep" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-green transition-colors" pattern="\d{8}" title="Digite os 8 dígitos do CEP" required>
+                                    </div>
+                                </div>
+                                <div class="pt-2">
+                                    <button type="submit" id="company-submit-button" class="w-full bg-brand-green text-white font-bold px-8 py-4 rounded-lg text-lg shadow-lg hover:bg-brand-green-dark transition-all transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-green">
+                                        Enviar Solicitação
+                                    </button>
+                                </div>
+                                <div id="company-form-status" class="text-center"></div>
+                            </form>
+                        </div>
+                        <!-- Image Column -->
+                        <div class="hidden lg:flex items-center justify-center">
+                            <img class="w-full h-full object-cover" src="img/aprendiz.png" alt="Jovem aprendiz em um ambiente de trabalho moderno e inclusivo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Content for "Sobre Nós" Page -->
+    <section id="sobre-nos-content" class="hidden bg-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold uppercase text-brand-purple tracking-widest">NOSSA TRAJETÓRIA DE IMPACTO SOCIAL</h2>
+                <h3 class="mt-2 text-4xl font-extrabold text-brand-green">Mais de 30 Anos Transformando Vidas</h3>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <img src="img/sede.png" alt="Sede das Obras Sociais Jerônimo Candinho" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div>
+                    <h4 class="text-3xl font-bold text-brand-purple mb-4">Nossa História</h4>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Fundada em 18 de abril de 1989 por um grupo de amigos, as Obras Sociais Jerônimo Candinho (OSJC) nasceram do desejo de ajudar a comunidade em situação de vulnerabilidade social. O propósito inicial era suprir necessidades básicas de alimentação, mas a visão de um desenvolvimento integral logo se expandiu.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed mt-4">
+                        No final daquele ano, iniciamos a construção de nossa sede em Sobradinho/DF, um local estratégico para facilitar o acesso dos beneficiários. Hoje, a OSJC se mantém por meio de convênios, eventos, serviços e o apoio fundamental de voluntários e funcionários, continuando a missão de transformar vidas.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <!-- Missão -->
+                <div class="bg-brand-light-bg p-8 rounded-xl shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-brand-green text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 18a9 9 0 009-9m-9 9a9 9 0 00-9-9"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-purple mb-3">Missão</h4>
+                    <p class="text-gray-600">Oferecer serviços socioeducacionais, socioassistenciais e sócio profissionalizantes às comunidades vulneráveis, contribuindo para a formação do indivíduo consciente e participativo.</p>
+                </div>
+                <!-- Visão -->
+                <div class="bg-brand-light-bg p-8 rounded-xl shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-brand-green text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-purple mb-3">Visão</h4>
+                    <p class="text-gray-600">Ser referência em educação e profissionalização do público em situação de vulnerabilidade, atenuando a desigualdade social e educacional.</p>
+                </div>
+                <!-- Valores -->
+                <div class="bg-brand-light-bg p-8 rounded-xl shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="bg-brand-green text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-purple mb-3">Valores</h4>
+                    <ul class="text-gray-600 list-none space-y-2">
+                        <li>Praticar a caridade moral e material.</li>
+                        <li>Prestar serviços gratuitos e permanentes.</li>
+                        <li>Difundir a instrução e combater os vícios.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Nossos Projetos Section -->
+            <div class="mt-20">
+                <div class="text-center mb-16">
+                    <h3 class="mt-2 text-4xl font-extrabold text-brand-green">Nossos Projetos</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Projeto Card -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="bg-brand-purple text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-purple mb-3">Colégio Allan Kardec</h4>
+                        <p class="text-gray-600">Educação de qualidade para crianças e jovens, formando cidadãos conscientes.</p>
+                    </div>
+                    <!-- Projeto Card -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="bg-brand-purple text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-purple mb-3">Jovem Aprendiz</h4>
+                        <p class="text-gray-600">Conectando jovens talentos ao mercado de trabalho com qualificação profissional.</p>
+                    </div>
+                    <!-- Projeto Card -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="bg-brand-purple text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.125-1.274-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.653.125-1.274.356-1.857m0 0a3.001 3.001 0 015.688 0M12 14a3 3 0 100-6 3 3 0 000 6z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-purple mb-3">Jovem Candango</h4>
+                        <p class="text-gray-600">Oportunidades de desenvolvimento e cidadania para a juventude do Distrito Federal.</p>
+                    </div>
+                    <!-- Projeto Card -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="bg-brand-purple text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-purple mb-3">Atendimento à Gestante</h4>
+                        <p class="text-gray-600">Apoio e cuidado para futuras mães, garantindo uma gestação saudável e segura.</p>
+                    </div>
+                    <!-- Projeto Card -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="bg-brand-purple text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-purple mb-3">Núcleo de Convivência do Idoso</h4>
+                        <p class="text-gray-600">Promovendo bem-estar, saúde e integração social para a terceira idade.</p>
+                    </div>
+                    <!-- Projeto Card -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="bg-brand-purple text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-purple mb-3">Promoção de Geração de Renda</h4>
+                        <p class="text-gray-600">Capacitação e incentivo ao empreendedorismo para a autonomia financeira.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content for "Compliance" Page -->
+    <section id="compliance-content" class="hidden bg-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold uppercase text-brand-purple tracking-widest">INTEGRIDADE E TRANSPARÊNCIA</h2>
+                <h3 class="mt-2 text-4xl font-extrabold text-brand-green">Nosso Compromisso com a Ética</h3>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <p class="text-center text-lg text-gray-700 leading-relaxed mb-12">
+                    As Obras Sociais Jerônimo Candinho reafirmam seu compromisso com a transparência e a ética em todas as suas ações. Acreditamos que a integridade é a base para a construção de um futuro melhor e mais justo para todos. Nesta seção, você encontrará nossos principais documentos e canais que regem nossa conduta e garantem a lisura de nossos processos.
+                </p>
+
+                <div class="space-y-8">
+                    <!-- Canal de Ética Form -->
+                    <div class="bg-brand-light-bg p-8 rounded-xl shadow-lg">
+                        <h4 class="text-2xl font-bold text-brand-purple mb-4">Canal de Ética Social</h4>
+                        <form id="ethics-form" action="https://formspree.io/f/your_ethics_form_id" method="POST" class="space-y-6">
+                            <div>
+                                <label class="block text-base font-medium text-gray-800 mb-2">Registro Anônimo? *</label>
+                                <div class="flex items-center space-x-4">
+                                    <label><input type="radio" name="anonimo" value="Sim" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple" required> Sim</label>
+                                    <label><input type="radio" name="anonimo" value="Não" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple"> Não</label>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="vinculo" class="block text-base font-medium text-gray-800 mb-2">Você é nosso</label>
+                                <select id="vinculo" name="vinculo" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors">
+                                    <option>Escolher</option>
+                                    <option>Colaborador</option>
+                                    <option>Voluntário</option>
+                                    <option>Parceiro</option>
+                                    <option>Jovem Aprendiz</option>
+                                    <option>Estagiário</option>
+                                    <option>Outro</option>
+                                </select>
+                            </div>
+                             <div>
+                                <label for="assunto" class="block text-base font-medium text-gray-800 mb-2">Assunto que deseja registrar</label>
+                                <select id="assunto" name="assunto" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors">
+                                    <option>Escolher</option>
+                                    <option>Assédio</option>
+                                    <option>Discriminação</option>
+                                    <option>Fraude</option>
+                                    <option>Uso indevido de recursos</option>
+                                    <option>Outro</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="mensagem" class="block text-base font-medium text-gray-800 mb-2">Registre sua mensagem *</label>
+                                <textarea id="mensagem" name="mensagem" rows="4" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-base font-medium text-gray-800 mb-2">Deseja receber resposta? *</label>
+                                <div class="flex items-center space-x-4">
+                                    <label><input type="radio" name="receber_resposta" value="Sim" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple" required> Sim</label>
+                                    <label><input type="radio" name="receber_resposta" value="Não" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple"> Não</label>
+                                </div>
+                            </div>
+                            <div id="email-resposta-container" class="hidden">
+                                <label for="email-resposta" class="block text-base font-medium text-gray-800 mb-2">Email para receber resposta</label>
+                                <input type="email" id="email-resposta" name="email_resposta" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors">
+                            </div>
+                            <button type="submit" class="w-full bg-brand-purple text-white font-bold px-8 py-4 rounded-lg text-lg shadow-lg hover:bg-brand-purple-dark transition-all">Enviar Relato</button>
+                            <div id="ethics-form-status" class="text-center mt-4"></div>
+                        </form>
+                    </div>
+
+                    <!-- Documentos para Download -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <a href="https://drive.google.com/file/d/1vuyjBBJAir18zkwsdpbuKhujlMCArOzd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow text-center">
+                            <h5 class="text-xl font-semibold text-brand-green mb-2">Código de Conduta</h5>
+                            <p class="text-gray-500 text-sm">Clique para abrir o código de ética e conduta.</p>
+                        </a>
+                        <a href="https://drive.google.com/file/d/10dOSmrRUaiMBIKIM12gv88c68J_YHwP7/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow text-center">
+                            <h5 class="text-xl font-semibold text-brand-green mb-2">Relatório de Conformidade</h5>
+                            <p class="text-gray-500 text-sm">Clique para abrir o relatório de conformidade.</p>
+                        </a>
+                        <a href="https://drive.google.com/file/d/19DvnyzSUTO-0cnqa9Vv4muINQ3ZF1sqT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow text-center">
+                            <h5 class="text-xl font-semibold text-brand-green mb-2">Relatório de Perfil</h5>
+                            <p class="text-gray-500 text-sm">Clique para abrir o perfil detalhado da instituição.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content for "Para Jovens" Page -->
+    <section id="jovem-content" class="hidden">
+        <div class="container mx-auto px-6 py-20">
+            <!-- Initial Info Display -->
+            <div id="youth-initial-info">
+                <div class="bg-brand-light-bg rounded-xl shadow-lg overflow-hidden mb-16">
+                    <div class="grid lg:grid-cols-2 items-center">
+                        <div class="p-8 md:p-12">
+                            <h2 class="text-4xl font-extrabold text-brand-green">Boas vindas!</h2>
+                            <h3 class="text-3xl font-bold text-brand-purple mt-1">Que bom que você quer ser Aprendiz!</h3>
+                            <p class="mt-4 text-lg text-gray-700">O Programa de Aprendizagem é a principal forma de entrar no mercado de trabalho com todos os direitos garantidos por Lei ao mesmo tempo em que você estuda.</p>
+                        </div>
+                        <div class="relative min-h-[300px] lg:min-h-full">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1887&auto=format&fit=crop" alt="Jovens em um ambiente de aprendizado" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                            <div class="relative p-8 h-full flex flex-col justify-end text-white">
+                                <h2 class="text-4xl font-extrabold">Faça seu cadastro agora.</h2>
+                                <h3 class="text-3xl font-semibold mt-1">Seja um Aprendiz.</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-16">
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-brand-purple mb-3">O que é preciso para ser um Aprendiz?</h3>
+                        <ul class="jovem-list space-y-2 text-lg">
+                            <li>Ter de 14 a 24 anos (para PCD's não há limite de idade).</li>
+                            <li>Estar matriculado e frequentando a escola regular ou já ter terminado o ensino médio.</li>
+                            <li>Ter carteira de trabalho, CPF e RG.</li>
+                            <li>Para maiores de 18 anos, ter título de eleitor e reservista.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-brand-purple mb-3">Vantagens de ser um Aprendiz:</h3>
+                        <ul class="jovem-list space-y-2 text-lg">
+                            <li>Salário e Carteira assinada.</li>
+                            <li>Férias, 13º e FGTS.</li>
+                            <li>Carga horária diária de 4h ou 6h.</li>
+                            <li>Cursos profissionalizantes gratuitos.</li>
+                            <li>Chance de ser efetivado por grandes empresas.</li>
+                            <li>Desenvolvimento de habilidades e experiência profissional.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Important Notice -->
+                <div class="bg-teal-50 border-l-8 border-red-500 rounded-r-lg p-8 mb-12">
+                    <h4 class="text-2xl font-extrabold text-gray-800">IMPORTANTE:</h4>
+                    <p class="mt-2 text-lg text-gray-700">O Programa de Aprendizagem é <strong>gratuito!</strong> Não existe cobrança para participar. É garantido por lei que todos e todas possam se inscrever gratuitamente em qualquer programa de inserção laboral e é proibido que haja cobrança, tanto pela inscrição como pelos cursos ofertados.</p>
+                </div>
+                 <div class="text-center">
+                    <p class="text-xl text-gray-600 mb-6">Venha transformar sua história, seja um aprendiz! Vamos juntos multiplicar oportunidades!</p>
+                    <button id="show-youth-form-btn" class="bg-brand-purple text-white font-bold px-10 py-5 rounded-lg text-xl shadow-lg hover:bg-brand-purple-dark transition-transform transform hover:scale-105">
+                        Iniciar Inscrição
+                    </button>
+                </div>
+            </div>
+            
+            <!-- NEW: Youth Registration Multi-Step Form (hidden by default) -->
+            <div id="youth-form-container" class="hidden mt-16 max-w-4xl mx-auto">
+                 <h2 class="text-3xl font-extrabold text-brand-purple text-center">Formulário de Inscrição</h2>
+                 <p class="text-center text-gray-600 mt-2">Preencha as etapas para concluir seu cadastro.</p>
+                
+                 <!-- Progress Bar -->
+                 <div class="mt-8">
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+                    </div>
+                 </div>
+
+                 <form id="youth-registration-form" class="mt-8 bg-gray-50 p-8 rounded-lg shadow-md" novalidate>
+                    <!-- Step 1: Informações Pessoais -->
+                    <div id="form-step-1" class="form-step space-y-6">
+                        <h3 class="text-xl font-semibold text-gray-700 border-b pb-2">Etapa 1 de 5: Informações Pessoais</h3>
+                        <div>
+                            <label for="youth-full-name" class="block text-base font-medium text-gray-800 mb-2">Nome Completo</label>
+                            <input type="text" name="Nome Completo" id="youth-full-name" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="youth-birth-date" class="block text-base font-medium text-gray-800 mb-2">Data de Nascimento</label>
+                                <input type="date" name="Data de Nascimento" id="youth-birth-date" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required>
+                            </div>
+                            <div>
+                                <label for="youth-age" class="block text-base font-medium text-gray-800 mb-2">Idade</label>
+                                <input type="number" name="Idade" id="youth-age" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="youth-gender" class="block text-base font-medium text-gray-800 mb-2">Gênero</label>
+                            <select name="Gênero" id="youth-gender" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required>
+                                <option value="">Selecione...</option>
+                                <option value="Feminino">Feminino</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Outro">Outro</option>
+                                <option value="Prefiro não informar">Prefiro não informar</option>
+                            </select>
+                        </div>
+                         <div>
+                            <label for="youth-email" class="block text-base font-medium text-gray-800 mb-2">Endereço de E-mail</label>
+                            <input type="email" name="Email" id="youth-email" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Contato e Endereço -->
+                    <div id="form-step-2" class="form-step hidden space-y-6">
+                        <h3 class="text-xl font-semibold text-gray-700 border-b pb-2">Etapa 2 de 5: Contato e Endereço</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="youth-phone-1" class="block text-base font-medium text-gray-800 mb-2">Telefone para contato 1</label>
+                                <input type="tel" name="Telefone 1" id="youth-phone-1" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required>
+                            </div>
+                            <div>
+                                <label for="youth-whatsapp" class="block text-base font-medium text-gray-800 mb-2">Whatsapp</label>
+                                <input type="tel" name="Whatsapp" id="youth-whatsapp" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required>
+                            </div>
+                        </div>
+                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="youth-phone-2" class="block text-base font-medium text-gray-800 mb-2">Telefone para contato 2 (Opcional)</label>
+                                <input type="tel" name="Telefone 2" id="youth-phone-2" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors">
+                            </div>
+                            <div>
+                                <label for="youth-phone-3" class="block text-base font-medium text-gray-800 mb-2">Telefone para contato 3 (Opcional)</label>
+                                <input type="tel" name="Telefone 3" id="youth-phone-3" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                             <div>
+                                <label for="youth-city" class="block text-base font-medium text-gray-800 mb-2">Cidade</label>
+                                <input type="text" name="Cidade" id="youth-city" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required>
+                            </div>
+                            <div>
+                                <label for="youth-neighborhood" class="block text-base font-medium text-gray-800 mb-2">Bairro</label>
+                                <input type="text" name="Bairro" id="youth-neighborhood" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="youth-address" class="block text-base font-medium text-gray-800 mb-2">Endereço completo ou ponto de referência</label>
+                            <input type="text" name="Endereço" id="youth-address" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Escolaridade e Renda -->
+                    <div id="form-step-3" class="form-step hidden space-y-6">
+                        <h3 class="text-xl font-semibold text-gray-700 border-b pb-2">Etapa 3 de 5: Escolaridade e Renda</h3>
+                        <div>
+                            <label for="youth-instruction-degree" class="block text-base font-medium text-gray-800 mb-2">Grau de instrução</label>
+                            <select name="Grau de instrução" id="youth-instruction-degree" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required>
+                                <option value="">Selecione...</option>
+                                <option value="Ensino Fundamental Cursando">Ensino Fundamental Cursando</option>
+                                <option value="Ensino Fundamental Completo">Ensino Fundamental Completo</option>
+                                <option value="Ensino Médio Cursando">Ensino Médio Cursando</option>
+                                <option value="Ensino Médio Completo">Ensino Médio Completo</option>
+                                <option value="Ensino Superior Cursando">Ensino Superior Cursando</option>
+                                <option value="Ensino Superior Completo">Ensino Superior Completo</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="youth-school-name" class="block text-base font-medium text-gray-800 mb-2">Escola / Faculdade em que estuda</label>
+                                <input type="text" name="Instituição de Ensino" id="youth-school-name" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors">
+                            </div>
+                            <div>
+                                <label for="youth-school-year" class="block text-base font-medium text-gray-800 mb-2">Ano / Semestre</label>
+                                <input type="text" name="Ano Escolar" id="youth-school-year" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="youth-study-shift" class="block text-base font-medium text-gray-800 mb-2">Turno escolar</label>
+                             <select name="Turno Escolar" id="youth-study-shift" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required>
+                                <option value="">Selecione...</option>
+                                <option value="Matutino">Matutino</option>
+                                <option value="Vespertino">Vespertino</option>
+                                <option value="Noturno">Noturno</option>
+                                <option value="Integral">Integral</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="youth-family-income" class="block text-base font-medium text-gray-800 mb-2">Qual o valor da renda da sua família?</label>
+                                <input type="text" name="Renda Familiar" id="youth-family-income" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors" required>
+                            </div>
+                            <div>
+                                <label for="youth-residents" class="block text-base font-medium text-gray-800 mb-2">Quantas pessoas moram na sua casa?</label>
+                                <input type="number" name="Pessoas na Casa" id="youth-residents" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Experiência e Interesses -->
+                     <div id="form-step-4" class="form-step hidden space-y-6">
+                        <h3 class="text-xl font-semibold text-gray-700 border-b pb-2">Etapa 4 de 5: Experiência e Interesses</h3>
+                        <div>
+                            <label class="block text-base font-medium text-gray-800 mb-2">Você já fez algum curso profissionalizante?</label>
+                            <div class="mt-2 flex items-center space-x-6">
+                                <label class="flex items-center text-gray-700">
+                                    <input type="radio" name="Fez Curso" value="Sim" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple mr-2">
+                                    Sim
+                                </label>
+                                <label class="flex items-center text-gray-700">
+                                    <input type="radio" name="Fez Curso" value="Não" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple mr-2">
+                                    Não
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-base font-medium text-gray-800 mb-2">Você já foi jovem aprendiz?</label>
+                            <div class="mt-2 flex items-center space-x-6">
+                                <label class="flex items-center text-gray-700">
+                                    <input type="radio" name="Já foi Aprendiz" value="Sim" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple mr-2">
+                                    Sim
+                                </label>
+                                <label class="flex items-center text-gray-700">
+                                    <input type="radio" name="Já foi Aprendiz" value="Não" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple mr-2">
+                                    Não
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="youth-area-interest" class="block text-base font-medium text-gray-800 mb-2">Em qual área você possui interesse ou experiência?</label>
+                            <input type="text" name="Área de Interesse" id="youth-area-interest" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Informações Adicionais -->
+                    <div id="form-step-5" class="form-step hidden space-y-6">
+                        <h3 class="text-xl font-semibold text-gray-700 border-b pb-2">Etapa 5 de 5: Informações Adicionais</h3>
+                        <div>
+                            <label class="block text-base font-medium text-gray-800 mb-2">Possui alguma deficiência?</label>
+                             <div class="mt-2 flex items-center space-x-6">
+                                <label class="flex items-center text-gray-700">
+                                    <input type="radio" name="Possui Deficiência" value="Sim" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple mr-2">
+                                    Sim
+                                </label>
+                                <label class="flex items-center text-gray-700">
+                                    <input type="radio" name="Possui Deficiência" value="Não" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple mr-2">
+                                    Não
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-base font-medium text-gray-800 mb-2">Possui laudo médico que comprove sua deficiência?</label>
+                             <div class="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2">
+                                <label class="flex items-center text-gray-700">
+                                    <input type="radio" name="Possui Laudo" value="Sim" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple mr-2">
+                                    Sim
+                                </label>
+                                <label class="flex items-center text-gray-700">
+                                    <input type="radio" name="Possui Laudo" value="Não" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple mr-2">
+                                    Não
+                                </label>
+                                <label class="flex items-center text-gray-700">
+                                    <input type="radio" name="Possui Laudo" value="Não se aplica" class="h-4 w-4 text-brand-purple border-gray-400 rounded focus:ring-brand-purple mr-2">
+                                    Não se aplica
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="youth-osjc-obs" class="block text-base font-medium text-gray-800 mb-2">Há alguma observação da OSJC a ser registrada?</label>
+                            <textarea name="Observações OSJC" id="youth-osjc-obs" rows="3" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors"></textarea>
+                        </div>
+                        <div>
+                            <label for="youth-advice" class="block text-base font-medium text-gray-800 mb-2">Há algum conselho ou recomendação que você gostaria de mencionar?</label>
+                            <textarea name="Conselho" id="youth-advice" rows="3" class="w-full px-4 py-3 bg-white border border-gray-400 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-purple transition-colors"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="pt-6 flex justify-between">
+                        <button type="button" id="prev-btn" class="bg-gray-300 text-gray-700 font-bold px-6 py-3 rounded-lg shadow hover:bg-gray-400 transition-colors hidden">Voltar</button>
+                        <button type="button" id="next-btn" class="bg-brand-purple text-white font-bold px-6 py-3 rounded-lg shadow hover:bg-brand-purple-dark transition-colors ml-auto">Próximo</button>
+                        <button type="submit" id="youth-submit-button" class="bg-brand-purple text-white font-bold px-8 py-4 rounded-lg text-lg shadow-lg hover:bg-brand-purple-dark transition-all transform hover:scale-105 hidden">
+                            Enviar Inscrição
+                        </button>
+                    </div>
+                    <div id="youth-form-status" class="text-center mt-4"></div>
+                 </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato" class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <div class="space-y-4">
+                    <img src="img/logo-osjc.png" alt="Logo Obras Sociais Jerônimo Candinho" class="h-20 w-auto bg-white rounded-full p-1">
+                    <p class="text-gray-400">Transformando vidas e construindo futuros através do trabalho e da educação em todo o Brasil.</p>
+                     <div class="mt-4">
+                        <h4 class="text-lg font-semibold mb-2 text-gray-300">Reconhecida por:</h4>
+                        <img src="img/logo-fbb.png" alt="Logo Fundação Banco do Brasil" class="h-12 bg-white p-2 rounded-md">
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contato</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <span>Quadra 12 área reservada número 3 - Sobradinho, Brasília - DF, 73010-120</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <span>(61) 3051-3917</span>
+                        </li>
+                         <li class="flex items-center">
+                            <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <span>(61) 98169-1420</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <span>coordenacaojovemaprendiz@jeronimocandinho.org</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Siga-nos</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/jeronimocandinho/?locale=pt_BR" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition"><svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd"></path></svg></a>
+                        <a href="https://www.instagram.com/jeronimocandinho.osjc/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition"><svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.343 2.525c.636-.247 1.363-.416 2.427-.465C9.792 2.013 10.146 2 12.315 2zM12 8.25a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5zM12 14a2 2 0 110-4 2 2 0 010 4zm6.406-7.18a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4z" clip-rule="evenodd"></path></svg></a>
+                        <a href="https://www.linkedin.com/company/obras-sociais-c-e-f-jeronimo-candinho/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition"><svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg></a>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 text-center text-gray-500 text-sm">
+                <p>&copy; 2024 Obras Sociais Jerônimo Candinho. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5561981691420?text=Ol%C3%A1%21+Gostaria+de+mais+informa%C3%A7%C3%B5es+sobre+o+programa+Jovem+Aprendiz." target="_blank" class="fixed bottom-8 right-8 bg-[#25D366] w-16 h-16 rounded-full flex items-center justify-center text-white shadow-lg z-50 transform hover:scale-110 transition-transform duration-300">
+        <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.433-9.89-9.889-9.89-5.452 0-9.887 4.434-9.889 9.891.001 2.23.651 4.36 1.719 6.265l-.344 1.249 1.274-.328zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01s-.521.074-.792.371c-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+    </a>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper Carousel
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 2,
+            spaceBetween: 10, // Diminuí o espaçamento
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+            breakpoints: {
+                640: { slidesPerView: 3, spaceBetween: 20 },
+                768: { slidesPerView: 4, spaceBetween: 30 },
+                1024: { slidesPerView: 5, spaceBetween: 40 },
+            },
+        });
+
+        // Page Navigation Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const homeContent = document.getElementById('home-content');
+            const jovemContent = document.getElementById('jovem-content');
+            const sobreContent = document.getElementById('sobre-nos-content');
+            const complianceContent = document.getElementById('compliance-content');
+
+            const navHome = document.getElementById('nav-home');
+            const navJovens = document.getElementById('nav-jovens');
+            const navJovensCta = document.getElementById('nav-jovens-cta');
+            const navSobre = document.getElementById('nav-sobre');
+            const navCompliance = document.getElementById('nav-compliance');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navJovensMobile = document.getElementById('nav-jovens-mobile');
+            const navSobreMobile = document.getElementById('nav-sobre-mobile');
+            const navComplianceMobile = document.getElementById('nav-compliance-mobile');
+
+            const showHomePage = () => {
+                homeContent.classList.remove('hidden');
+                jovemContent.classList.add('hidden');
+                sobreContent.classList.add('hidden');
+                complianceContent.classList.add('hidden');
+                window.scrollTo(0, 0);
+            };
+
+            const showJovemPage = () => {
+                homeContent.classList.add('hidden');
+                jovemContent.classList.remove('hidden');
+                sobreContent.classList.add('hidden');
+                complianceContent.classList.add('hidden');
+                
+                youthInitialInfo.classList.remove('hidden');
+                youthFormContainer.classList.add('hidden');
+                youthForm.reset();
+                currentStep = 1;
+                youthFormStatus.innerHTML = '';
+                
+                window.scrollTo(0, 0);
+            };
+
+            const showSobrePage = () => {
+                homeContent.classList.add('hidden');
+                jovemContent.classList.add('hidden');
+                sobreContent.classList.remove('hidden');
+                complianceContent.classList.add('hidden');
+                window.scrollTo(0, 0);
+            };
+            
+            const showCompliancePage = () => {
+                homeContent.classList.add('hidden');
+                jovemContent.classList.add('hidden');
+                sobreContent.classList.add('hidden');
+                complianceContent.classList.remove('hidden');
+                window.scrollTo(0, 0);
+            };
+
+            navHome.addEventListener('click', (e) => { e.preventDefault(); showHomePage(); });
+            navJovens.addEventListener('click', (e) => { e.preventDefault(); showJovemPage(); });
+            navJovensCta.addEventListener('click', (e) => { e.preventDefault(); showJovemPage(); });
+            navSobre.addEventListener('click', (e) => { e.preventDefault(); showSobrePage(); });
+            navCompliance.addEventListener('click', (e) => { e.preventDefault(); showCompliancePage(); });
+            navJovensMobile.addEventListener('click', (e) => { e.preventDefault(); showJovemPage(); mobileMenu.classList.remove('open'); });
+            navSobreMobile.addEventListener('click', (e) => { e.preventDefault(); showSobrePage(); mobileMenu.classList.remove('open'); });
+            navComplianceMobile.addEventListener('click', (e) => { e.preventDefault(); showCompliancePage(); mobileMenu.classList.remove('open'); });
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('open');
+            });
+            
+            document.querySelectorAll('.mobile-nav-link').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    mobileMenu.classList.remove('open');
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        showHomePage();
+                        setTimeout(() => {
+                            document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                        }, 150);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (!href || href === '#') return;
+                    
+                    if(this.id === 'nav-jovens' || this.id === 'nav-jovens-cta' || this.id === 'nav-sobre' || this.id === 'nav-home' || this.id === 'nav-compliance') return;
+
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        e.preventDefault();
+                        if (jovemContent.classList.contains('hidden') === false || sobreContent.classList.contains('hidden') === false || complianceContent.classList.contains('hidden') === false) {
+                            showHomePage();
+                            setTimeout(() => {
+                                targetElement.scrollIntoView({ behavior: 'smooth' });
+                            }, 150);
+                        } else {
+                            targetElement.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+
+            // Counter Animation Logic
+            const counters = document.querySelectorAll('#stats p');
+            const speed = 200; 
+
+            const animateCounters = () => {
+                counters.forEach(counter => {
+                    const updateCount = () => {
+                        const target = +counter.getAttribute('data-target');
+                        const count = +counter.innerText.replace(/\./g, '');
+                        const inc = Math.ceil(target / speed);
+
+                        if (count < target) {
+                            counter.innerText = Math.min(count + inc, target).toLocaleString('pt-BR');
+                            setTimeout(updateCount, 10);
+                        } else {
+                            counter.innerText = target.toLocaleString('pt-BR');
+                        }
+                    };
+                    updateCount();
+                });
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const statsSection = document.getElementById('stats');
+            if(statsSection) {
+                observer.observe(statsSection);
+            }
+
+            // Youth Multi-Step Form Logic
+            const showYouthFormBtn = document.getElementById('show-youth-form-btn');
+            const youthFormContainer = document.getElementById('youth-form-container');
+            const youthInitialInfo = document.getElementById('youth-initial-info');
+            const youthForm = document.getElementById('youth-registration-form');
+            const youthFormStatus = document.getElementById('youth-form-status');
+            const youthSubmitButton = document.getElementById('youth-submit-button');
+            const nextBtn = document.getElementById('next-btn');
+            const prevBtn = document.getElementById('prev-btn');
+            const formSteps = document.querySelectorAll('.form-step');
+            const progressBar = document.getElementById('progress-bar');
+            let currentStep = 1;
+
+            const updateTotalSteps = () => formSteps.length;
+
+            const updateProgressBar = () => {
+                const progress = ((currentStep - 1) / (updateTotalSteps() - 1)) * 100;
+                progressBar.style.width = `${progress}%`;
+            };
+
+            const showStep = (step) => {
+                formSteps.forEach((s, index) => {
+                    s.classList.toggle('hidden', index + 1 !== step);
+                });
+                prevBtn.classList.toggle('hidden', step === 1);
+                
+                const isLastStep = step === updateTotalSteps();
+                nextBtn.classList.toggle('hidden', isLastStep);
+                youthSubmitButton.classList.toggle('hidden', !isLastStep);
+
+                updateProgressBar();
+            };
+            
+            const validateStep = (stepNumber) => {
+                const currentStepElement = document.getElementById(`form-step-${stepNumber}`);
+                const inputs = currentStepElement.querySelectorAll('[required]');
+                let firstInvalidInput = null;
+
+                // Clear previous errors
+                inputs.forEach(input => input.classList.remove('input-error'));
+                youthFormStatus.innerHTML = '';
+
+                for (const input of inputs) {
+                    if (input.type === 'radio') {
+                        const radioGroup = document.querySelectorAll(`input[name="${input.name}"]`);
+                        if ([...radioGroup].some(radio => radio.required) && ![...radioGroup].some(radio => radio.checked)) {
+                            firstInvalidInput = input;
+                            break;
+                        }
+                    } else if (!input.value.trim()) {
+                        firstInvalidInput = input;
+                        break;
+                    }
+                }
+
+                if (firstInvalidInput) {
+                    const label = document.querySelector(`label[for="${firstInvalidInput.id}"]`) || firstInvalidInput.closest('div').querySelector('label');
+                    const labelText = label ? label.textContent : 'Este campo';
+                    youthFormStatus.innerHTML = `<p class="text-red-600 font-semibold">Por favor, preencha o campo: ${labelText}</p>`;
+                    firstInvalidInput.classList.add('input-error');
+                    firstInvalidInput.focus();
+                    return false;
+                }
+                
+                return true;
+            };
+
+            showYouthFormBtn.addEventListener('click', () => {
+                youthFormContainer.classList.remove('hidden');
+                youthInitialInfo.classList.add('hidden');
+                youthFormContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                showStep(1);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (validateStep(currentStep) && currentStep < updateTotalSteps()) {
+                    currentStep++;
+                    showStep(currentStep);
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentStep > 1) {
+                    currentStep--;
+                    showStep(currentStep);
+                }
+            });
+
+            // Google Sheets Form Submission Logic for Youth Form
+            const YOUTH_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxI5mDfhbxP39-TcXH2NE1hKUHmlgZoNGn7bwC53ypBEeQoS5Nv8A-eGvijZ5gYTbjJEQ/exec";
+
+            youthForm.addEventListener('submit', e => {
+                e.preventDefault();
+                
+                if (!validateStep(currentStep)) return;
+
+                console.log("Form submission initiated.");
+
+                youthSubmitButton.disabled = true;
+                youthSubmitButton.textContent = 'Enviando...';
+                youthFormStatus.innerHTML = '';
+
+                const formData = new FormData(youthForm);
+                console.log("FormData created:", ...formData.entries());
+
+                fetch(YOUTH_SCRIPT_URL, { method: 'POST', body: formData})
+                    .then(response => {
+                        console.log("Received response from script:", response);
+                        if (response.ok) {
+                            youthFormStatus.innerHTML = `<p class="text-green-600 font-semibold">Inscrição enviada com sucesso! Entraremos em contato.</p>`;
+                            youthForm.reset();
+                            setTimeout(() => {
+                                currentStep = 1;
+                                showStep(1);
+                                youthFormContainer.classList.add('hidden');
+                                youthInitialInfo.classList.remove('hidden');
+                                youthFormStatus.innerHTML = '';
+                            }, 3000);
+                        } else {
+                             throw new Error('Network response was not ok.');
+                        }
+                    })
+                    .catch(error => {
+                        youthFormStatus.innerHTML = `<p class="text-red-600 font-semibold">Ocorreu um erro. Tente novamente mais tarde.</p>`;
+                        console.error('Error during form submission!', error.message);
+                    })
+                    .finally(() => {
+                        youthSubmitButton.disabled = false;
+                        youthSubmitButton.textContent = 'Enviar Inscrição';
+                    });
+            });
+
+            // Company Formspree Logic
+            const companyForm = document.getElementById('company-contact-form');
+            const companyFormStatus = document.getElementById('company-form-status');
+            const companySubmitButton = document.getElementById('company-submit-button');
+
+            companyForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(companyForm);
+                const action = companyForm.getAttribute('action');
+
+                companySubmitButton.disabled = true;
+                companySubmitButton.textContent = 'Enviando...';
+                companyFormStatus.innerHTML = '';
+
+                fetch(action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                }).then(response => {
+                    if (response.ok) {
+                        companyFormStatus.innerHTML = `<p class="text-green-600 font-semibold">Obrigado! Sua solicitação foi enviada com sucesso.</p>`;
+                        companyForm.reset();
+                    } else {
+                        response.json().then(data => {
+                            if (Object.hasOwn(data, 'errors')) {
+                                companyFormStatus.innerHTML = data["errors"].map(error => error["message"]).join(", ");
+                            } else {
+                                companyFormStatus.innerHTML = `<p class="text-red-600 font-semibold">Ocorreu um erro ao enviar sua solicitação.</p>`;
+                            }
+                        })
+                    }
+                }).catch(error => {
+                    companyFormStatus.innerHTML = `<p class="text-red-600 font-semibold">Ocorreu um erro ao enviar sua solicitação.</p>`;
+                }).finally(() => {
+                    companySubmitButton.disabled = false;
+                    companySubmitButton.textContent = 'Enviar Solicitação';
+                });
+            });
+
+            // Ethics Form Logic
+            const ethicsForm = document.getElementById('ethics-form');
+            const ethicsFormStatus = document.getElementById('ethics-form-status');
+            const emailRespostaContainer = document.getElementById('email-resposta-container');
+            const radiosResposta = document.querySelectorAll('input[name="receber_resposta"]');
+
+            radiosResposta.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    if (this.value === 'Sim') {
+                        emailRespostaContainer.classList.remove('hidden');
+                        emailRespostaContainer.querySelector('input').required = true;
+                    } else {
+                        emailRespostaContainer.classList.add('hidden');
+                        emailRespostaContainer.querySelector('input').required = false;
+                    }
+                });
+            });
+            
+            ethicsForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(ethicsForm);
+                const action = ethicsForm.getAttribute('action');
+                const submitButton = ethicsForm.querySelector('button[type="submit"]');
+
+                submitButton.disabled = true;
+                submitButton.textContent = 'Enviando...';
+                ethicsFormStatus.innerHTML = '';
+
+                fetch(action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                }).then(response => {
+                    if (response.ok) {
+                        ethicsFormStatus.innerHTML = `<p class="text-green-600 font-semibold">Seu relato foi enviado com sucesso. Agradecemos sua contribuição.</p>`;
+                        ethicsForm.reset();
+                        emailRespostaContainer.classList.add('hidden');
+                    } else {
+                        response.json().then(data => {
+                            if (Object.hasOwn(data, 'errors')) {
+                                ethicsFormStatus.innerHTML = data["errors"].map(error => error["message"]).join(", ");
+                            } else {
+                                ethicsFormStatus.innerHTML = `<p class="text-red-600 font-semibold">Ocorreu um erro ao enviar seu relato.</p>`;
+                            }
+                        })
+                    }
+                }).catch(error => {
+                    ethicsFormStatus.innerHTML = `<p class="text-red-600 font-semibold">Ocorreu um erro ao enviar seu relato.</p>`;
+                }).finally(() => {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Enviar Relato';
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
